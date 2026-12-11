@@ -25,6 +25,25 @@ dateCells.forEach((cell) => {
   cell.textContent = new Date().toLocaleDateString();
 });
 
+// Load current conditions from Open-Meteo for the College Park campus.
+const weatherOutput = document.getElementById("weatherOutput");
+if (weatherOutput) {
+  const weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=38.9897&longitude=-76.9378&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=America%2FNew_York";
+  fetch(weatherUrl)
+    .then((response) => {
+      if (!response.ok) throw new Error("Weather request failed");
+      return response.json();
+    })
+    .then((data) => {
+      const code = data.current.weather_code;
+      const condition = code === 0 ? "clear" : code <= 3 ? "partly cloudy" : code < 50 ? "foggy" : code < 70 ? "rainy" : code < 80 ? "snowy" : "showers or storms";
+      weatherOutput.textContent = `${data.current.temperature_2m}°F and ${condition} in College Park, Maryland.`;
+    })
+    .catch(() => {
+      weatherOutput.textContent = "Current weather is unavailable. Please try again later.";
+    });
+}
+
 // Filter professor/internship cards on opportunities.html
 const searchBtn = document.getElementById("searchBtn");
 const searchInput = document.getElementById("searchInput");
