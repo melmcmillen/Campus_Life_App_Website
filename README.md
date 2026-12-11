@@ -1,0 +1,1 @@
+This app is the Campus Portal. This can be used by an students or faculty to explore options and opportunities around campus such as internships. There are simple things like the dining hall menu and weather. Clone this repo and open in visual studio code.
